@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAMISETTI TEJASWI VENKATA SAI DURGA | Portfolio</title>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    
+    <!-- Unicons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+    
+    <!-- FontAwesome (Your Kit) -->
+    <link rel="stylesheet" href="https://kit.fontawesome.com/2205d59d52.css" crossorigin="anonymous">
+
+    <style>
+        /*==================== VARIABLES CSS ====================*/
+        :root {
+            --header-height: 3rem;
+            
+            /*========== Colors ==========*/
+            /* Change favorite color */
+            --hue-color: 230; /* Purple/Blue */
+            
+            --first-color: hsl(var(--hue-color), 69%, 61%);
+            --first-color-second: hsl(var(--hue-color), 69%, 61%);
+            --first-color-alt: hsl(var(--hue-color), 57%, 53%);
+            --first-color-lighter: hsl(var(--hue-color), 92%, 85%);
+            --title-color: hsl(var(--hue-color), 8%, 15%);
+            --text-color: hsl(var(--hue-color), 8%, 45%);
+            --text-color-light: hsl(var(--hue-color), 8%, 65%);
+            --input-color: hsl(var(--hue-color), 8%, 60%);
+            --body-color: hsl(var(--hue-color), 60%, 99%);
+            --container-color: #fff;
+            --scroll-bar-color: hsl(var(--hue-color), 12%, 90%);
+            --scroll-thumb-color: hsl(var(--hue-color), 12%, 80%);
+            
+            /*========== Font and typography ==========*/
+            --body-font: 'Poppins', sans-serif;
+            --big-font-size: 2rem;
+            --h1-font-size: 1.5rem;
+            --h2-font-size: 1.25rem;
+            --h3-font-size: 1.125rem;
+            --normal-font-size: .938rem;
+            --small-font-size: .813rem;
+            --smaller-font-size: .75rem;
+
+            /*========== Font weight ==========*/
+            --font-medium: 500;
+            --font-semi-bold: 600;
+
+            /*========== Margins Bottom ==========*/
+            --mb-0-25: .25rem;
+            --mb-0-5: .5rem;
+            --mb-0-75: .75rem;
+            --mb-1: 1rem;
+            --mb-1-5: 1.5rem;
+            --mb-2: 2rem;
+            --mb-2-5: 2.5rem;
+            --mb-3: 3rem;
+
+            /*========== z index ==========*/
+            --z-tooltip: 10;
+            --z-fixed: 100;
+            --z-modal: 1000;
+        }
+
+        /* Font variable for dark theme */
+        body.dark-theme{
+            --first-color-second: hsl(var(--hue-color), 30%, 8%);
+            --title-color: hsl(var(--hue-color), 8%, 95%);
+            --text-color: hsl(var(--hue-color), 8%, 75%);
+            --body-color: hsl(var(--hue-color), 28%, 8%);
+            --container-color: hsl(var(--hue-color), 29%, 16%);
+            --border-color: hsl(var(--hue-color), 28%, 20%);
+        }
+
+        /*========== Responsive Typography ==========*/
+        @media screen and (min-width: 968px){
+            :root{
+                --big-font-size: 3rem;
+                --h1-font-size: 2.25rem;
+                --h2-font-size: 1.5rem;
+                --h3-font-size: 1.25rem;
+                --normal-font-size: 1rem;
+                --small-font-size: .875rem;
+                --smaller-font-size: .813rem;
+            }
+        }
+
+        /*==================== BASE ====================*/
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html{
+            scroll-behavior: smooth;
+        }
+
+        body{
+            margin: 0 0 var(--header-height) 0;
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            background-color: var(--body-color);
+            color: var(--text-color);
+        }
+
+        h1,h2,h3,h4{
+            color: var(--title-color);
+            font-weight: var(--font-semi-bold);
+        }
+
+        ul{
+            list-style: none;
+        }
+
+        a{
+            text-decoration: none;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+
+        /*==================== REUSABLE CSS CLASSES ====================*/
+        .section{
+            padding: 2rem 0 4rem;
+        }
+
+        .section__title{
+            font-size: var(--h1-font-size);
+            color: var(--title-color);
+        }
+
+        .section__subtitle{
+            display: block;
+            font-size: var(--small-font-size);
+            margin-bottom: var(--mb-3);
+        }
+
+        .section__title, 
+        .section__subtitle{
+            text-align: center;
+        }
+
+        /*==================== LAYOUT ====================*/
+        .container{
+            max-width: 768px;
+            margin-left: var(--mb-1-5);
+            margin-right: var(--mb-1-5);
+        }
+
+        .grid{
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .header{
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            z-index: var(--z-fixed);
+            background-color: var(--body-color);
+        }
+
+        /*==================== NAV ====================*/
+        .nav{
+            max-width: 968px;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav__logo,
+        .nav__toggle{
+            color: var(--title-color);
+            font-weight: var(--font-medium);
+        }
+
+        .nav__toggle{
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .nav__list{
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .nav__item{
+            margin-bottom: var(--mb-0-25);
+        }
+
+        .nav__link{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: var(--small-font-size);
+            color: var(--text-color);
+            font-weight: var(--font-medium);
+            transition: .3s;
+        }
+
+        .nav__link:hover{
+            color: var(--first-color);
+        }
+
+        .nav__icon{
+            font-size: 1.2rem;
+        }
+
+        .nav__close{
+            position: absolute;
+            right: 1.3rem;
+            bottom: .5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--first-color);
+        }
+
+        .nav__btns{
+            display: flex;
+            align-items: center;
+        }
+
+        .change-theme{
+            font-size: 1.25rem;
+            color: var(--title-color);
+            margin-right: var(--mb-1);
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .change-theme:hover{
+            color: var(--first-color);
+        }
+
+        /* Show menu */
+        .show-menu{
+            bottom: 0;
+        }
+
+        /* Active link */
+        .active-link{
+            color: var(--first-color);
+        }
+
+        /* Change background header */
+        .scroll-header{
+            box-shadow: 0 -1px 12px hsla(var(--hue-color), 0%, 15%, .15);
+        }
+
+        /*==================== HOME ====================*/
+        .home__container{
+            gap: 1rem;
+        }
+
+        .home__content{
+            grid-template-columns: .5fr 3fr;
+            padding-top: 3.5rem;
+            align-items: center;
+        }
+
+        .home__social{
+            display: grid;
+            grid-template-columns: max-content;
+            row-gap: 1rem;
+        }
+
+        .home__social-icon{
+            font-size: 1.25rem;
+            color: var(--first-color);
+        }
+
+        .home__social-icon:hover{
+            color: var(--first-color-alt);
+        }
+
+        .home__blob{
+            width: 200px;
+            fill: var(--first-color);
+        }
+
+        .home__blob-img{
+            width: 170px;
+        }
+
+        .home__data{
+            grid-column: 1/3;
+        }
+
+        .home__title{
+            font-size: var(--big-font-size);
+        }
+
+        .home__subtitle{
+            font-size: var(--h3-font-size);
+            color: var(--text-color);
+            font-weight: var(--font-medium);
+            margin-bottom: var(--mb-0-75);
+        }
+
+        .home__description{
+            margin-bottom: var(--mb-2);
+        }
+
+        .home__scroll{
+            display: none;
+        }
+
+        .home__scroll-button{
+            color: var(--first-color);
+            transition: .3s;
+        }
+
+        .home__scroll-button:hover{
+            transform: translateY(.25rem);
+        }
+
+        .home__scroll-mouse{
+            font-size: 2rem;
+        }
+
+        .home__scroll-name{
+            font-size: var(--small-font-size);
+            color: var(--title-color);
+            font-weight: var(--font-medium);
+            margin-right: var(--mb-0-25);
+        }
+
+        .home__scroll-arrow{
+            font-size: 1.25rem;
+        }
+
+        /*==================== BUTTONS ====================*/
+        .button{
+            display: inline-block;
+            background-color: var(--first-color);
+            color: #FFF;
+            padding: .75rem 1rem;
+            border-radius: .5rem;
+            font-weight: var(--font-medium);
+            transition: .3s;
+        }
+
+        .button:hover{
+            background-color: var(--first-color-alt);
+        }
+
+        .button__icon{
+            font-size: 1.25rem;
+            margin-left: var(--mb-0-5);
+            transition: .3s;
+        }
+
+        .button--flex{
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .button--small{
+            padding: .75rem 1rem;
+        }
+
+        .button--link{
+            padding: 0;
+            background-color: transparent;
+            color: var(--first-color);
+        }
+
+        .button--link:hover{
+            background-color: transparent;
+            color: var(--first-color-alt);
+        }
+
+        /*==================== ABOUT ====================*/
+        .about__img{
+            width: 200px;
+            border-radius: .5rem;
+            justify-self: center;
+            align-self: center;
+        }
+
+        .about__description{
+            text-align: center;
+            margin-bottom: var(--mb-2-5);
+        }
+
+        .about__info{
+            display: flex;
+            justify-content: space-evenly;
+            margin-bottom: var(--mb-2-5);
+        }
+
+        .about__info-title{
+            font-size: var(--h2-font-size);
+            font-weight: var(--font-semi-bold);
+            color: var(--title-color);
+        }
+
+        .about__info-name{
+            font-size: var(--smaller-font-size);
+        }
+
+        .about__info-title,
+        .about__info-name{
+            display: block;
+            text-align: center;
+        }
+
+        .about__buttons{
+            display: flex;
+            justify-content: center;
+        }
+
+        /*==================== SKILLS ====================*/
+        .skills__container{
+            row-gap: 0;
+        }
+
+        .skills__header{
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--mb-2-5);
+            cursor: pointer;
+        }
+
+        .skills__icon,
+        .skills__arrow{
+            font-size: 2rem;
+            color: var(--first-color);
+        }
+
+        .skills__icon{
+            margin-right: var(--mb-0-75);
+        }
+
+        .skills__title{
+            font-size: var(--h3-font-size);
+        }
+
+        .skills__subtitle{
+            font-size: var(--small-font-size);
+            color: var(--text-color-light);
+        }
+
+        .skills__arrow{
+            margin-left: auto;
+            transition: .4s;
+        }
+
+        .skills__list{
+            row-gap: 1.5rem;
+            padding-left: 2.7rem;
+        }
+
+        .skills__titles{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--mb-0-5);
+        }
+
+        .skills__name{
+            font-size: var(--normal-font-size);
+            font-weight: var(--font-medium);
+        }
+
+        .skills__bar,
+        .skills__percentage{
+            height: 5px;
+            border-radius: .25rem;
+        }
+
+        .skills__bar{
+            background-color: var(--first-color-lighter);
+        }
+
+        .skills__percentage{
+            display: block;
+            background-color: var(--first-color);
+        }
+
+        .skills__close .skills__list{
+            height: 0;
+            overflow: hidden;
+        }
+
+        .skills__open .skills__list{
+            height: max-content;
+            margin-bottom: var(--mb-2-5);
+        }
+
+        .skills__open .skills__arrow{
+            transform: rotate(-180deg);
+        }
+
+        /*==================== QUALIFICATION ====================*/
+        .qualification__tabs{
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--mb-2);
+        }
+
+        .qualification__button{
+            cursor: pointer;
+            font-size: var(--h3-font-size);
+            font-weight: var(--font-medium);
+            color: var(--title-color);
+            margin: 0 var(--mb-1);
+        }
+
+        .qualification__button:hover{
+            color: var(--first-color);
+        }
+
+        .qualification__icon{
+            font-size: 1.8rem;
+            margin-right: var(--mb-0-25);
+        }
+
+        .qualification__data{
+            display: grid;
+            grid-template-columns: 1fr max-content 1fr;
+            column-gap: 1.5rem;
+        }
+
+        .qualification__title{
+            font-size: var(--normal-font-size);
+            font-weight: var(--font-medium);
+        }
+
+        .qualification__subtitle{
+            display: inline-block;
+            font-size: var(--small-font-size);
+            margin-bottom: var(--mb-1);
+        }
+
+        .qualification__calender{
+            font-size: var(--smaller-font-size);
+            color: var(--text-color-light);
+            margin-bottom: var(--mb-1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .qualification__calender i{
+            margin-right: .5rem;
+        }
+
+        .qualification__rounder{
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            background-color: var(--first-color);
+            border-radius: 50%;
+        }
+
+        .qualification__line{
+            display: block;
+            width: 1px;
+            height: 100%;
+            background-color: var(--first-color);
+            transform: translate(6px, -7px);
+        }
+
+        .qualification [data-content]{
+            display: none;
+        }
+
+        .qualification__active[data-content]{
+            display: block;
+        }
+
+        .qualification__button.qualification__active{
+            color: var(--first-color);
+        }
+
+        /* Services Modals (Used inside Qualification) */
+        .services__modal{
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1rem;
+            z-index: var(--z-modal);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .services__modal-content{
+            position: relative;
+            background-color: var(--container-color);
+            padding: 2rem;
+            border-radius: .5rem;
+            width: 400px; /* Fixed width for modal */
+            max-width: 90%;
+        }
+
+        .services__modal-services{
+            row-gap: 1rem;
+        }
+
+        .services__modal-service{
+            display: flex;
+        }
+
+        .services__modal-title{
+            font-size: var(--h3-font-size);
+            font-weight: var(--font-medium);
+            margin-bottom: var(--mb-1-5);
+        }
+
+        .services__modal-close{
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--title-color);
+            cursor: pointer;
+        }
+
+        .services__modal-icon{
+            color: var(--first-color);
+            margin-right: var(--mb-0-25);
+        }
+        
+        .active-modal{
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /*==================== PORTFOLIO ====================*/
+        .portfolio__container{
+            overflow: initial;
+        }
+
+        .portfolio__content{
+            padding: 0 1.5rem;
+        }
+
+        .portfolio__img{
+            width: 265px;
+            border-radius: .5rem;
+            justify-self: center;
+        }
+
+        .portfolio__title{
+            font-size: var(--h3-font-size);
+            margin-bottom: var(--mb-0-5);
+        }
+
+        .portfolio__description{
+            margin-bottom: var(--mb-0-75);
+            font-size: var(--small-font-size);
+        }
+
+        .portfolio__button:hover .button__icon{
+            transform: translateX(.25rem);
+        }
+
+        .swiper-button-prev::after,
+        .swiper-button-next::after{
+            content: '';
+        }
+
+        .swiper-portfolio-icon{
+            font-size: 2rem;
+            color: var(--first-color);
+        }
+
+        .swiper-button-prev{
+            left: -.5rem;
+        }
+
+        .swiper-button-next{
+            right: -.5rem;
+        }
+
+        .swiper-container-horizontal > .swiper-pagination-bullets{
+            bottom: -2.5rem;
+        }
+
+        .swiper-pagination-bullet-active{
+            background-color: var(--first-color);
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next,
+        .swiper-pagination-bullet{
+            outline: none;
+        }
+        
+        .portfolio__data {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .portfolio__buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /*==================== CONTACT ME ====================*/
+        .contact__container{
+            row-gap: 3rem;
+        }
+
+        .contact__information{
+            display: flex;
+            margin-bottom: var(--mb-2);
+        }
+
+        .contact__icon{
+            font-size: 2rem;
+            color: var(--first-color);
+            margin-right: var(--mb-0-75);
+        }
+
+        .contact__title{
+            font-size: var(--h3-font-size);
+            font-weight: var(--font-medium);
+        }
+
+        .contact__subtitle{
+            font-size: var(--small-font-size);
+            color: var(--text-color-light);
+        }
+
+        .contact__content{
+            background-color: var(--input-color);
+            border-radius: .5rem;
+            padding: .75rem 1rem .25rem;
+        }
+
+        .contact__label{
+            font-size: var(--smaller-font-size);
+            color: var(--title-color);
+        }
+
+        .contact__input{
+            width: 100%;
+            background-color: var(--input-color);
+            color: var(--text-color);
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            border: none;
+            outline: none;
+            padding: .25rem .5rem .5rem 0;
+        }
+
+        .contact__inputs{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 1rem;
+        }
+        
+        .contact__form textarea {
+             width: 100%;
+            background-color: var(--input-color);
+            color: var(--text-color);
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            border: none;
+            outline: none;
+            padding: .25rem .5rem .5rem 0;
+            resize: none;
+            height: 120px;
+        }
+
+        /*==================== FOOTER ====================*/
+        .footer{
+            padding-top: 2rem;
+        }
+
+        .footer__container{
+            row-gap: 3.5rem;
+        }
+
+        .footer__bg{
+            background-color: var(--first-color-second);
+            padding: 2rem 0 3rem;
+        }
+
+        .footer__title{
+            font-size: var(--h1-font-size);
+            margin-bottom: var(--mb-0-25);
+        }
+
+        .footer__subtitle{
+            font-size: var(--small-font-size);
+        }
+
+        .footer__links{
+            display: flex;
+            flex-direction: column;
+            row-gap: 1.5rem;
+        }
+
+        .footer__link:hover{
+            color: var(--first-color-lighter);
+        }
+
+        .footer__social{
+            font-size: 1.25rem;
+            margin-right: var(--mb-1-5);
+        }
+
+        .footer__social:hover{
+            color: var(--first-color-lighter);
+        }
+
+        .footer__copy{
+            font-size: var(--smaller-font-size);
+            text-align: center;
+            margin-top: 4.5rem;
+            color: var(--text-color-light);
+        }
+
+        /*==================== SCROLL UP ====================*/
+        .scrollup{
+            position: fixed;
+            right: 1rem;
+            bottom: -20%;
+            background-color: var(--first-color);
+            opacity: .8;
+            padding: 0 .3rem;
+            border-radius: .4rem;
+            z-index: var(--z-tooltip);
+            transition: .4s;
+        }
+
+        .scrollup:hover{
+            background-color: var(--first-color-alt);
+        }
+
+        .scrollup__icon{
+            font-size: 1.5rem;
+            color: #FFF;
+        }
+
+        .show-scroll{
+            bottom: 5rem;
+        }
+
+        /*==================== MEDIA QUERIES ====================*/
+        /* For small devices */
+        @media screen and (max-width: 350px){
+            .container{
+                margin-left: var(--mb-1);
+                margin-right: var(--mb-1);
+            }
+            .nav__menu{
+                padding: 2rem .25rem 4rem;
+            }
+            .home__content{
+                grid-template-columns: .25fr 3fr;
+            }
+            .home__blob{
+                width: 180px;
+            }
+            .skills__title{
+                font-size: var(--normal-font-size);
+            }
+            .qualification__data{
+                gap: .5rem;
+            }
+            .services__modal-content{
+                width: 90%; /* Adjusted for small screens */
+                padding: 1.5rem;
+            }
+        }
+
+        /* For medium devices */
+        @media screen and (min-width: 568px){
+            .home__content{
+                grid-template-columns: max-content 1fr 1fr;
+            }
+            .home__data{
+                grid-column: initial;
+            }
+            .home__img{
+                order: 1;
+                justify-self: center;
+            }
+            .about__container, 
+            .skills__container,
+            .portfolio__content,
+            .project__container,
+            .contact__container,
+            .footer__container{
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .qualification__sections{
+                display: grid;
+                grid-template-columns: .6fr;
+                justify-content: center;
+            }
+        }
+
+        @media screen and (min-width: 768px){
+            body{
+                margin: 0;
+            }
+            .section{
+                padding: 6rem 0 2rem;
+            }
+            .section__subtitle{
+                margin-bottom: 4rem;
+            }
+            .header{
+                top: 0;
+                bottom: initial;
+            }
+            .header,
+            .main,
+            .footer__container{
+                padding: 0 1rem;
+            }
+            .nav{
+                height: calc(var(--header-height) + 1.5rem);
+                column-gap: 1rem;
+            }
+            .nav__icon, 
+            .nav__close, 
+            .nav__toggle{
+                display: none;
+            }
+            .nav__list{
+                display: flex;
+                column-gap: 2rem;
+            }
+            .nav__menu{
+                margin-left: auto;
+            }
+            .change-theme{
+                margin: 0;
+            }
+            .home__container{
+                row-gap: 5rem;
+            }
+            .home__content{
+                padding-top: 5.5rem;
+                column-gap: 2rem;
+            }
+            .home__blob{
+                width: 270px;
+            }
+            .home__scroll{
+                display: block;
+            }
+            .home__scroll-button{
+                margin-left: 3rem;
+            }
+            .about__container{
+                column-gap: 5rem;
+            }
+            .about__img{
+                width: 350px;
+            }
+            .about__description{
+                text-align: initial;
+            }
+            .about__info{
+                justify-content: space-between;
+            }
+            .about__buttons{
+                justify-content: initial;
+            }
+            .qualification__tabs{
+                justify-content: center;
+            }
+            .qualification__button{
+                margin: 0 var(--mb-1);
+            }
+            .qualification__sections{
+                grid-template-columns: .5fr;
+            }
+            .portfolio__img{
+                width: 320px;
+            }
+            .portfolio__content{
+                align-items: center;
+            }
+            .project{
+                text-align: initial;
+            }
+            .project__bg{
+                background: none;
+            }
+            .project__container{
+                background-color: var(--first-color-second);
+                border-radius: 1rem;
+                padding: 3rem 2.5rem 0;
+                grid-template-columns: 1fr max-content;
+                column-gap: 3rem;
+            }
+            .project__data{
+                padding-top: .8rem;
+            }
+            .footer__container{
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .footer__bg{
+                padding: 3rem 0 3.5rem;
+            }
+            .footer__links{
+                flex-direction: row;
+                column-gap: 2rem;
+            }
+            .footer__socials{
+                justify-self: flex-end;
+            }
+            .footer__copy{
+                margin-top: 4.5rem;
+            }
+        }
+
+        /* For large devices */
+        @media screen and (min-width: 1024px){
+            .header,
+            .main,
+            .footer__container{
+                padding: 0;
+            }
+            .home__blob{
+                width: 320px;
+            }
+            .home__social{
+                transform: translateX(-6rem);
+            }
+            .portfolio__content{
+                column-gap: 5rem;
+            }
+            .swiper-portfolio-icon{
+                font-size: 3.5rem;
+            }
+            .swiper-button-prev{
+                left: -3.5rem;
+            }
+            .swiper-button-next{
+                right: -3.5rem;
+            }
+            .swiper-container-horizontal > .swiper-pagination-bullets{
+                bottom: -4.5rem;
+            }
+            .contact__form{
+                width: 460px;
+            }
+            .contact__inputs{
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+  </head>
+
+  <body oncontextmenu="return false">
+    <!--==================== HEADER ====================-->
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="#" class="nav__logo">TEJASWI VENKATA SAI DURGA</a>
+        
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list grid">
+            <li class="nav__item">
+              <a href="#home" class="nav__link active-link">
+                <i class="uil uil-estate nav__icon"></i>Home
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#about" class="nav__link">
+                <i class="uil uil-user nav__icon"></i>About
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#skills" class="nav__link">
+                <i class="uil uil-file-alt nav__icon"></i>Skills
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#qualification" class="nav__link">
+                <i class="uil uil-briefcase-alt nav__icon"></i>Qualification
+              </a>
+            </li>
+            <li class="nav__item">
+              <a href="#contact" class="nav__link">
+                <i class="uil uil-message nav__icon"></i>Contact-Me
+              </a>
+            </li>
+          </ul>
+          <i class="uil uil-times nav__close" id="nav-close"></i>
+        </div>
+        
+        <div class="nav__btns">
+          <!-- Theme change button -->
+          <i class="uil uil-moon change-theme" id="theme-button"></i>
+
+          <div class="nav__toggle" id="nav-toggle">
+            <i class="uil uil-apps"></i>
+          </div>
+        </div>
+      </nav>
+    </header>
+    
+    <!--==================== MAIN ====================-->
+    <main class="main">
+      <!--========================= Home =====================-->
+
+      <section class="home section" id="home">
+        <div class="home__container container grid">
+          <div class="home__content grid">
+            <div class="home__social">
+              <a
+                href="https://www.linkedin.com/in/kamisetti-tejaswi-venkata-sai-durga/"
+                target="_blank"
+                class="home__social-icon"
+              >
+                <i class="uil uil-linkedin-alt home__icon"></i>
+              </a>
+
+              <a
+                href="https://github.com/Venkateeshh"
+                target="_blank"
+                class="home__social-icon"
+              >
+                <i class="uil uil-github-alt home__icon"></i>
+              </a>
+            </div>
+            <div class="home__img">
+              <svg
+                class="home__blob"
+                viewBox="0 0 200 187"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <mask id="mask0" mask-type="alpha">
+                  <path
+                    d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
+                      130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
+                      97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
+                      0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"
+                  />
+                </mask>
+                <g mask="url(#mask0)">
+                  <path
+                    d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
+                      165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
+                      129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
+                     -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z"
+                  />
+                  <!-- Placeholder image since local asset is missing -->
+                  <image
+                    class="home__blob-img"
+                    x="12"
+                    y="10"
+                    href="C:\Users\kamis\Downloads\index.jpeg"
+                  />
+                </g>
+              </svg>
+            </div>
+            <div class="home__data">
+              <h1 class="home__title">Hi, I'm Kamisetti Tejaswi Venkata Sai Durga</h1>
+              <h3 class="home__subtitle">
+                Bachelor Of Computer Science Student
+              </h3>
+              <p class="home__description">
+                A third-year undergraduate student at
+                <strong>Aditya Degree College </strong>, Amalapuram.
+              </p>
+              <a href="#contact" class="button button--flex">
+                Contact me<i class="uil uil-message button__icon"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="home__scroll">
+            <a href="#about" class="home__scroll-button button--flex">
+              <i class="uil uil-mouse-alt home__scroll-mouse"></i>
+              <span class="home__scroll-name">Scroll down</span>
+              <i class="uil uil-arrow-down home__scroll-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!--======================= About========================-->
+
+      <section class="about section" id="about">
+        <h2 class="section__title">About Me</h2>
+        <span class="section__subtitle">My introduction</span>
+
+        <div class="about__container container grid">
+          <!-- Placeholder image for local missing file -->
+          <img src="C:\Users\kamis\Downloads\index.jpeg" alt="" class="about__img" />
+
+          <div class="about__data">
+            <p class="about__description">
+              I'm a third-year undergraduate, passionate about technology and an avid reader. I have a self-motivated and can-do attitude, thriving in challenging and dynamic environments. Seeking a competitive position to enhance my skills and contribute to a professional organization. I'm very much passionate to learn new stuff that interests me and can help me to get better.
+            </p>
+
+            <div class="about__info">
+              <div>
+                <span class="about__info-title">08.20+</span>
+                <span class="about__info-name">Aggregate <br />CGPA</span>
+              </div>
+
+            <div class="about__buttons">
+              <a download="" href="#" class="button button--flex" onclick="alert('In a real environment, this would download assets/MyCV.pdf')">
+                Download CV<i class="fas fa-download button__icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--===================== SKILLS =====================-->
+
+      <section class="skills section" id="skills">
+        <h2 class="section__title">Skills</h2>
+        <span class="section__subtitle">My technical level</span>
+
+        <div class="skills__container container grid">
+          <div>
+            <!--==================== Skill 1 =================-->
+            <div class="skills__content skills__open">
+              <div class="skills__header">
+                <i class="fas fa-pencil-ruler skills__icon"></i>
+
+                <div>
+                  <h1 class="skills__title">Programming Languages</h1>
+                </div>
+
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+              
+
+              <div class="skills__list grid">
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">C</h3>
+                  </div>
+                  
+                </div>
+                
+                  <div class="skills__data">
+                    <div class="skills__titles">
+                      <h3 class="skills__name">Java</h3>
+                    </div>
+                    
+                    
+                  </div>
+                  <div class="skills__data">
+                    <div class="skills__titles">
+                      <h3 class="skills__name">Python</h3>
+                    </div>
+            
+              </div>
+            </div>
+
+            <!--==================== Skill 2 =================-->
+            <div class="skills__content skills__close">
+              <div class="skills__header">
+                <i class="fas fa-code skills__icon"></i>
+
+                <div>
+                  <h1 class="skills__title">IT Constructs</h1>
+                </div>
+
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+
+              <div class="skills__list grid">
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">DBMS</h3>
+                  </div>
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">DS & Algorithms</h3>
+                  </div>
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">OOP</h3>
+                  </div>
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">OS</h3>
+                  </div>
+                  
+                </div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!--==================== Skill 3 =================-->
+            <div class="skills__content skills__close">
+              <div class="skills__header">
+                <i class="fas fa-swatchbook skills__icon"></i>
+                <div>
+                  <h1 class="skills__title">Technologies</h1>
+                </div>
+
+                <i class="uil uil-angle-down skills__arrow"></i>
+              </div>
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">MongoDB</h3>
+                  </div>
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">MySQL</h3>
+                  </div>
+                
+                  
+                  
+                </div>
+                <div class="skills__data">
+                  <div class="skills__titles">
+                    <h3 class="skills__name">JAVA</h3>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--==================== Qualifications ==================-->
+
+      <section class="qualification__section service__section" id="qualification">
+        <h2 class="section__title">Qualification</h2>
+        <span class="section__subtitle">My personal journey</span>
+
+        <div class="qualification__container container grid services__container">
+          <div class="qualification__tabs">
+            <div class="qualification__button button--flex qualification__active" data-target="#education">
+              <i class="uil uil-graduation-cap qualification__icon"></i>
+              Education
+            </div>
+          </div>
+
+          <div class="qualification__sections">
+            <!--====== Qualification Content 1 ======-->
+            <div class="qualification__content qualifiation__active services__content" data-content id="education">
+              <!--====== Qualification 1 ======-->
+              <div class="qualification__data">
+                <div>
+                  <h3 class="qualification__title">Seconadary Education</h3>
+                  <span class="qualification__subtitle">High School<br /> Z.P.P High School</span>
+                  <div class="qualification__calender">
+                    <i class="uil uil-calendar-alt"></i> - 2020
+                  </div>
+                  <span class="button button--flex button--small button--link services__button">
+                    View More
+                    <i class="uil uil-arrow-right button__icon"></i>
+                  </span>
+                  <!-- Modal -->
+                  <div class="services__modal">
+                    <div class="services__modal-content">
+                      <h4 class="services__modal-title">Class 10th Summary :</h4>
+                      <i class="uil uil-times services__modal-close"></i>
+                      <ul class="services__modal-services grid">
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Subjects studied: Science, Maths, English, Social Studies,Telugu,Hindi.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Scored 86,33%</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Came runners up in inter-school Ball Badminton</p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="qualification__rounder"></span>
+                  <span class="qualification__line"></span>
+                </div>
+              </div>
+
+              <!--====== Qualification 2 ======-->
+              <div class="qualification__data">
+                <div></div>
+
+                <div>
+                  <span class="qualification__rounder"></span>
+                  <span class="qualification__line"></span>
+                </div>
+                <div>
+                  <h3 class="qualification__title">Class 12th</h3>
+                  <span class="qualification__subtitle"><br Shiridi Sai/>Shiridi Sai Junior College</span>
+                  <div class="qualification__calender">
+                    <i class="uil uil-calendar-alt"></i> - 2022
+                  </div>
+                  <span class="button button--flex button--small button--link services__button">
+                    View More
+                    <i class="uil uil-arrow-right button__icon"></i>
+                  </span>
+                  <div class="services__modal">
+                    <div class="services__modal-content">
+                      <h4 class="services__modal-title">Class 12th Summary :</h4>
+                      <i class="uil uil-times services__modal-close"></i>
+                      <ul class="services__modal-services grid">
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Subjects studied: Physics, Chemistry, Maths, English,.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Scored 59.8%</p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--====== Qualification 3 ======-->
+              <div class="qualification__data">
+                <div>
+                  <h3 class="qualification__title">College</h3>
+                  <span class="qualification__subtitle">Aditya Degree College, Amalapuram</span>
+                  <div class="qualification__calender">
+                    <i class="uil uil-calendar-alt"></i> 2023 - 2026
+                  </div>
+                  <span class="button button--flex button--small button--link services__button">
+                    View More
+                    <i class="uil uil-arrow-right button__icon"></i>
+                  </span>
+                  <div class="services__modal">
+                    <div class="services__modal-content">
+                      <h4 class="services__modal-title">College Summary :</h4>
+                      <i class="uil uil-times services__modal-close"></i>
+                      <ul class="services__modal-services grid">
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Studying core subjects of IT including DSA, Embedded systems, Design analysis and algorithm, Operating systems, and Computer architecture .</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Scored an aggregate of 8.40 CGPA till now.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Student coordinator in media and publication club of the college.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Club Advisor for GeekHub.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>CodeBlaze hackathon winners under open innovation.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Runners in Edu-Vitality Hackathon in the track of AI in Education.</p>
+                        </li>
+                        <li class="services__modal-service">
+                          <i class="uil uil-check-circle services__modal-icon"></i>
+                          <p>Finalist in Dark Pattern Buster Hackathon conducted by Department of Consumer Affairs of India.</p>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="qualification__rounder"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+            
+          <!-- add arrows -->
+          <div class="swiper-button-next">
+            <i class="uil uil-angle-right-b swiper-portfolio-icon"></i>
+          </div>
+          <div class="swiper-button-prev">
+            <i class="uil uil-angle-left-b swiper-portfolio-icon"></i>
+          </div>
+          <!-- add pagination -->
+          <div class="swiper-pagination"></div>
+        </div>
+      </section>
+
+      <!--===================== Contact Me =====================-->
+      <section class="contact section" id="contact">
+        <h2 class="section__title">Contact Me</h2>
+        <span class="section__subtitle">Get in touch</span>
+
+        <div class="contact__container container grid">
+          <div>
+            <div class="contact__information">
+              <i class="uil uil-calling contact__icon"></i>
+
+              <div>
+                <h3 class="contact__title">Contact Me</h3>
+                <span class="contact__subtitle"><a href="9392815239" style="color:var(--text-color); text-decoration:none;">9392815239</a></span>
+              </div>
+            </div>
+
+            <div class="contact__information">
+              <i class="uil uil-envelope-minus contact__icon"></i>
+
+              <div>
+                <h3 class="contact__title">Email</h3>
+                <span class="contact__subtitle">kamisettitejasri579@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="contact__information">
+              <i class="uil uil-map-marker contact__icon"></i>
+
+              <div>
+                <h3 class="contact__title">Location</h3>
+                <span class="contact__subtitle">Amalapuram, Andhra Pradesh, India</span>
+              </div>
+            </div>
+          </div>
+
+          <form action="" class="contact__form grid">
+            <div class="contact__inputs grid">
+              <div class="contact__content">
+                <label for="" class="contact__label">Name</label>
+                <input type="text" class="contact__input" />
+              </div>
+
+              <div class="contact__content">
+                <label for="" class="contact__label">Email</label>
+                <input type="Email" class="contact__input" />
+              </div>
+            </div>
+
+            <div class="contact__content">
+              <label for="" class="contact__label">Message</label>
+              <textarea name="" id="" cols="0" rows="7" class="contact__input"></textarea>
+            </div>
+
+            <div>
+              <a href=" mailto: kamisettitejasri579@gmail.com?subject=Testing out mailto! &body=This is only a test!" class="button button--flex">
+                Send Message
+                <i class="uil uil-message button__icon"></i>
+              </a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!--================== Footer ===============-->
+    <footer class="footer">
+      <div class="footer__bg">
+        <div class="footer__container container grid">
+          <div>
+            <h1 class="footer__title">TEJASWI VENKATA SAI DURGA</h1>
+            <span class="footer__subtitle">Bachelor Of Computer Science Student</span>
+          </div>
+
+          <ul class="footer__links">
+            <li>
+              <a href="#qualification" class="footer__link">Qualification</a>
+            </li>
+            <li>
+              <a href="#portfolio" class="footer__link">Portfolio</a>
+            </li>
+            <li>
+              <a href="#contact" class="footer__link">Contact-Me</a>
+            </li>
+          </ul>
+
+        <p class="footer__copy">&#169; TEJASWI VENKATA SAI DURGA. All right reserved</p>
+      </div>
+    </footer>
+
+    <!--================== SCROLL TOP ==================-->
+    <a href="#" class="scrollup" id="scroll-up">
+      <i class="uil uil-arrow-up scrollup__icon"></i>
+    </a>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <script>
+        /*==================== MENU SHOW Y HIDDEN ====================*/
+        const navMenu = document.getElementById('nav-menu'),
+              navToggle = document.getElementById('nav-toggle'),
+              navClose = document.getElementById('nav-close')
+
+        /*===== MENU SHOW =====*/
+        /* Validate if constant exists */
+        if(navToggle){
+            navToggle.addEventListener('click', () =>{
+                navMenu.classList.add('show-menu')
+            })
+        }
+
+        /*===== MENU HIDDEN =====*/
+        /* Validate if constant exists */
+        if(navClose){
+            navClose.addEventListener('click', () =>{
+                navMenu.classList.remove('show-menu')
+            })
+        }
+
+        /*==================== REMOVE MENU MOBILE ====================*/
+        const navLink = document.querySelectorAll('.nav__link')
+
+        function linkAction(){
+            const navMenu = document.getElementById('nav-menu')
+            // When we click on each nav__link, we remove the show-menu class
+            navMenu.classList.remove('show-menu')
+        }
+        navLink.forEach(n => n.addEventListener('click', linkAction))
+
+        /*==================== ACCORDION SKILLS ====================*/
+        const skillsContent = document.getElementsByClassName('skills__content'),
+              skillsHeader = document.querySelectorAll('.skills__header')
+
+        function toggleSkills(){
+            let itemClass = this.parentNode.className
+
+            for(i = 0; i < skillsContent.length; i++){
+                skillsContent[i].className = 'skills__content skills__close'
+            }
+            if(itemClass === 'skills__content skills__close'){
+                this.parentNode.className = 'skills__content skills__open'
+            }
+        }
+
+        skillsHeader.forEach((el) =>{
+            el.addEventListener('click', toggleSkills)
+        })
+
+        /*==================== QUALIFICATION TABS ====================*/
+        const tabs = document.querySelectorAll('[data-target]'),
+              tabContents = document.querySelectorAll('[data-content]')
+
+        tabs.forEach(tab =>{
+            tab.addEventListener('click', () =>{
+                const target = document.querySelector(tab.dataset.target)
+
+                tabContents.forEach(tabContent =>{
+                    tabContent.classList.remove('qualification__active')
+                })
+                target.classList.add('qualification__active')
+
+                tabs.forEach(tab =>{
+                    tab.classList.remove('qualification__active')
+                })
+                tab.classList.add('qualification__active')
+            })
+        })
+
+        /*==================== SERVICES MODAL ====================*/
+        const modalViews = document.querySelectorAll('.services__modal'),
+              modalBtns = document.querySelectorAll('.services__button'),
+              modalCloses = document.querySelectorAll('.services__modal-close')
+
+        let modal = function(modalClick){
+            modalViews[modalClick].classList.add('active-modal')
+        }
+
+        modalBtns.forEach((modalBtn, i) => {
+            modalBtn.addEventListener('click', () => {
+                // Find the modal relative to the button clicked
+                const modal = modalBtn.nextElementSibling;
+                modal.classList.add('active-modal');
+            })
+        })
+
+        modalCloses.forEach((modalClose) => {
+            modalClose.addEventListener('click', () => {
+                modalClose.parentElement.parentElement.parentElement.classList.remove('active-modal')
+            })
+        })
+        
+        // Close modal if clicking outside content
+        window.onclick = function(event) {
+            if (event.target.classList.contains('services__modal')) {
+                event.target.classList.remove('active-modal');
+            }
+        }
+
+        /*==================== PORTFOLIO SWIPER  ====================*/
+        let swiperPortfolio = new Swiper('.portfolio__container', {
+            cssMode: true,
+            loop: true,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+        });
+
+        /*==================== TESTIMONIAL ====================*/ 
+        // (Removed as not present in HTML, but kept structure for potential future use)
+
+        /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
+        const sections = document.querySelectorAll('section[id]')
+
+        function scrollActive(){
+            const scrollY = window.pageYOffset
+
+            sections.forEach(current =>{
+                const sectionHeight = current.offsetHeight
+                const sectionTop = current.offsetTop - 50;
+                sectionId = current.getAttribute('id')
+
+                if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
+                    document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.add('active-link')
+                }else{
+                    document.querySelector('.nav__menu a[href*=' + sectionId + ']').classList.remove('active-link')
+                }
+            })
+        }
+        window.addEventListener('scroll', scrollActive)
+
+        /*==================== CHANGE BACKGROUND HEADER ====================*/
+        function scrollHeader(){
+            const nav = document.getElementById('header')
+            // When the scroll is greater than 200 viewport height, add the scroll-header class to the header tag
+            if(this.scrollY >= 80) nav.classList.add('scroll-header'); else nav.classList.remove('scroll-header')
+        }
+        window.addEventListener('scroll', scrollHeader)
+
+        /*==================== SHOW SCROLL UP ====================*/
+        function scrollUp(){
+            const scrollUp = document.getElementById('scroll-up');
+            // When the scroll is higher than 560 viewport height, add the show-scroll class to the a tag with the scroll-top class
+            if(this.scrollY >= 560) scrollUp.classList.add('show-scroll'); else scrollUp.classList.remove('show-scroll')
+        }
+        window.addEventListener('scroll', scrollUp)
+
+        /*==================== DARK LIGHT THEME ====================*/
+        const themeButton = document.getElementById('theme-button')
+        const darkTheme = 'dark-theme'
+        const iconTheme = 'uil-sun'
+
+        // Previously selected topic (if user selected)
+        const selectedTheme = localStorage.getItem('selected-theme')
+        const selectedIcon = localStorage.getItem('selected-icon')
+
+        // We obtain the current theme that the interface has by validating the dark-theme class
+        const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
+        const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun'
+
+        // We validate if the user previously chose a topic
+        if (selectedTheme) {
+            // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
+            document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
+            themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme)
+        }
+
+        // Activate / deactivate the theme manually with the button
+        themeButton.addEventListener('click', () => {
+            // Add or remove the dark / icon theme
+            document.body.classList.toggle(darkTheme)
+            themeButton.classList.toggle(iconTheme)
+            // We save the theme and the current icon that the user chose
+            localStorage.setItem('selected-theme', getCurrentTheme())
+            localStorage.setItem('selected-icon', getCurrentIcon())
+        })
+    </script>
+  </body>
+</html>
